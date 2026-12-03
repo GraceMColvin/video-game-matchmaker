@@ -16,7 +16,7 @@ set_site_information(
     author="Grace Colvin",
     description="Take a short quiz and recive a game recommendation from my personal library.",
     sources="Thanks to the Drafter docs, blockply textbook and Claude.",
-    planning=["CS1 Final Project 0 Brainstorm", "CS1 Final Project 1 Design.pdf"],
+    planning=["CS1 Final Project 0_Pick a Problem.pdf", "CS1 Final Project 1 Design.pdf", "LLM Usage Documentation.txt"],
     links=["https://gracemcolvin.github.io/video-game-matchmaker/"]
 )
 hide_debug_information()
