@@ -4,8 +4,6 @@ from bakery import assert_equal
 
 set_website_style("terminal")
 
-set_website_style("terminal")
-
 add_website_css("""
 button {
     padding: 10px 18px;
@@ -281,7 +279,9 @@ def game_buttons(games: list[Game]) -> list:
     return buttons
 
 
-
+def return_home_button() -> Button:
+    """takes in nothing and returns a Button: Makes a red/orange 'Return Home' button."""
+    return Button("Return Home", back_to_home).update_style("background-color", "orangered")
 
 
 
@@ -350,7 +350,7 @@ def quiz_page(state: State, error: str = "") -> Page:
         content.append(LineBreak())
     content += [
         "Favorite genre: ",
-        TextBox("genre", ""),
+        SelectBox("genre", VALID_GENRES, "action"),
         LineBreak(),
         "Platform: ",
         SelectBox("platform", VALID_PLATFORMS, "PC"),
@@ -388,7 +388,7 @@ def help_page(state: State) -> Page:
         "Check the box if you want a multiplayer game, leave it unchecked for single-player.",
         LineBreak(),
         Button("Back to Quiz", quiz_page),
-        Button("Return Home", back_to_home),
+        return_home_button(),
     ])
 
 
@@ -459,7 +459,7 @@ def recommendations_page(state: State) -> Page:
     content += [
         Button("Try Quiz Again", quiz_page),
         Button("Past Recommendations", history_page),
-        Button("Return Home", back_to_home),
+        return_home_button(),
     ]
     return Page(state, content)
 
@@ -484,7 +484,7 @@ def history_page(state: State) -> Page:
         # back into a normal list so game_buttons can loop over it.
         content += game_buttons(list(reversed(state.recommendations)))
     content.append(Button("Take the Quiz", quiz_page))
-    content.append(Button("Return Home", back_to_home))
+    content.append(return_home_button())
     return Page(state, content)
 
 
@@ -508,7 +508,7 @@ def game_library_page(state: State) -> Page:
         LineBreak(),
     ]
     content += game_buttons(state.games)
-    content.append(Button("Return Home", back_to_home))
+    content.append(return_home_button())
     return Page(state, content)
 
 
@@ -534,7 +534,7 @@ def filter_games(state: State, genre_filter: str) -> Page:
     ]
     content += game_buttons(shown)
     content.append(Button("Back to Full Library", game_library_page))
-    content.append(Button("Return Home", back_to_home))
+    content.append(return_home_button())
     return Page(state, content)
 
 
@@ -563,7 +563,7 @@ def game_details_page(state: State, title: str) -> Page:
         f"Length: {game.length}", LineBreak(),
         f"Description: {game.description}", LineBreak(),
         f"Developer's notes: {game.notes}", LineBreak(),
-        Button("Return Home", back_to_home),
+        return_home_button(),
     ])
 
 
@@ -598,7 +598,7 @@ def favorites_page(state: State) -> Page:
         content.append("You haven't saved any favorites yet.")
         content.append(LineBreak())
     content += game_buttons(state.favorites)
-    content.append(Button("Return Home", back_to_home))
+    content.append(return_home_button())
     return Page(state, content)
 
 
@@ -627,7 +627,7 @@ def add_game_page(state: State, error: str = "") -> Page:
         "Description: ", TextBox("description", ""), LineBreak(),
         "Notes: ", TextBox("notes", ""), LineBreak(),
         Button("Add Game", submit_game),
-        Button("Return Home", back_to_home),
+        return_home_button(),
     ]
     return Page(state, content)
 
@@ -731,5 +731,3 @@ assert_equal(len(new_game_state.games), len(GAMES) + 1)
 
 
 start_server(State("", list(GAMES), Preferences("", "PC", 1, False), [], [], GAMES[0]))
-
-
